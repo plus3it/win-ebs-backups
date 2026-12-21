@@ -1,7 +1,5 @@
-[![Build Status](https://travis-ci.org/plus3it/WinEBSbackups.svg)](https://travis-ci.org/plus3it/WinEBSbackups)
-
 # WinEBSbackups
-This project contains a collection of scripts designed to facilitate the creation of and recovery from EBS volume snapshots for Windows-based EC2 instances. These utilities are based on the work done for the [LxEBSbackups](https://github.com/ferricoxide/LxEBSbackups) project. These utilities are implemented in Windows PowerShell. However, due to limitations with Windows-based filesystems, this tool-set lacks features like filesystem quiescing and implementation of consistency-bropup functionality.
+This project contains a collection of scripts designed to facilitate the creation of and recovery from EBS volume snapshots for Windows-based EC2 instances. These utilities are based on the work done for the [LxEBSbackups](https://github.com/ferricoxide/LxEBSbackups) project. These utilities are implemented in Windows PowerShell. However, due to limitations with Windows-based filesystems, this tool-set lacks features like filesystem quiescing and implementation of consistency-group functionality.
 
 When used as intended, these utilities allow for easy creation and maintenance of  - and recovery from - EBS snapshots for server instances running on AWS.  
 
@@ -18,7 +16,7 @@ Example System:
 * Functional AWS CLI
 
 ### Procedure
-1. Tag each of the EBS volumes to snap with a tag named "Consistency Group". Volumes that should be snapped as a set should be given the same "Consistency Group" value; volumes taht should be snapped separately from each other should be given differing values. 
+1. Tag each of the EBS volumes to snap with a tag named "Consistency Group". Volumes that should be snapped as a set should be given the same "Consistency Group" value; volumes that should be snapped separately from each other should be given differing values. 
 
     ~~~
 key   =   Consistency Group #this is a required value, don't modify it
@@ -34,14 +32,14 @@ value =   MyGroup01 #name this whatever you want, whatever volumes share this va
 3. Test the script (from within PowerShell):
 
     ~~~
-/PATH/TO/SnapByCgroup.ps1 MyGroup01
+\PATH\TO\SnapByCgroup.ps1 MyGroup01
 Snapping EBS volume: vol-55555555
 Snapping EBS volume: vol-55555556
 Tagging snapshot: snap-55555557
 Tagging snapshot: snap-55555558
     ~~~
 
-4. Create a automated scheduler task to create snapshots via Task Scheduler nightly at 1 AM
+4. Create an automated scheduler task to create snapshots via Task Scheduler nightly at 1 AM
 
     1. Create Basic Task, apply a Name for the backup job task (ex. EBS Backup Task)
     2. Configure the task to utilize the "System" account
@@ -88,13 +86,13 @@ cd \PATH\TO\SNAPUTILS
 Beginning stale snapshot cleanup (killing files older than 2015/08/19 @ 18:25)
     ~~~
 
-4. Create a scheduled task to delete old snapshots nightly 
+3. Create a scheduled task to delete old snapshots nightly 
 
 
 ### Result
-IF there were any snapshots created by SnapByCgroup.sh run via CRON older than the number of days you set in step 1, then they should now be gone under EC2>Snapshots.  Every morning at 5 AM, older snaps will be deleted.
+IF there were any snapshots created by SnapByCgroup.ps1 run via Task Scheduler older than the number of days you set in step 1, then they should now be gone under EC2>Snapshots.  Every night, older snaps will be deleted.
 
-Note: This script will NOT delete snapshots created when running SnapByCgroup.sh manually from the command line.
+Note: This script will NOT delete snapshots created when running SnapByCgroup.ps1 manually from the command line.
 
 ## Restore from EBS Snapshot
 

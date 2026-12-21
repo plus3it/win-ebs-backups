@@ -6,7 +6,7 @@
 #
 #
 # Dependencies:
-# - Generic: See the top-level README_dependencies.md file for
+# - Generic: See the top-level README.md file for
 #   a full list of script dependencies
 #
 # License:
@@ -29,7 +29,7 @@ $instMetaRoot = "http://169.254.169.254/latest/"
 Import-Module "C:\Program Files (x86)\AWS Tools\PowerShell\AWSPowerShell\AWSPowerShell.psd1"
 
 
-# Capture instance identy "document" data
+# Capture instance identity "document" data
 $docStruct = Invoke-RestMethod -Uri ${instMetaRoot}/dynamic/instance-identity/document/
 
 # Extract info from $docStruct
@@ -42,7 +42,7 @@ $BkupName = "AutoBack (${instId}) ${DateStmp}"
 $SnapGrpName = "${DateStmp} (${instId}) ${congrp}"
 $CreateBy = "Automated Backup"
 
-# Set AWS region fo subsequent AWS cmdlets
+# Set AWS region for subsequent AWS cmdlets
 Set-DefaultAWSRegion $instRegion
 
 

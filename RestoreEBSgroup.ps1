@@ -12,7 +12,7 @@
 #       generated the EBS snapshot.
 #
 # Dependencies:
-# - Generic: See the top-level README_dependencies.md for script dependencies
+# - Generic: See the top-level README.md for script dependencies
 # - Specific:
 #   * All snapshots - or groups of snapshots - to be restored via this
 #     script must have a unique "Snapshot Group" tag (at least within the scope
@@ -42,7 +42,7 @@ $instMetaRoot = "http://169.254.169.254/latest/"
 Import-Module "C:\Program Files (x86)\AWS Tools\PowerShell\AWSPowerShell\AWSPowerShell.psd1"
 
 
-# Capture instance identy "document" data
+# Capture instance identity "document" data
 $docStruct = Invoke-RestMethod -Uri ${instMetaRoot}/dynamic/instance-identity/document/
 
 # Extract info from $docStruct
@@ -50,12 +50,12 @@ $instRegion = $docStruct.region
 $instAZ = $docStruct.availabilityZone
 $instId = $docStruct.instanceId
 
-# Set AWS region fo subsequent AWS cmdlets
+# Set AWS region for subsequent AWS cmdlets
 Set-DefaultAWSRegion $instRegion
 
 
 ##########
-# Get list of snspshots matching "Snapshot Group"
+# Get list of snapshots matching "Snapshot Group"
 function GetSnapList {
    $SnapStruct =`Get-EC2Snapshot -Filter @(
                @{ Name="tag:Created By" ; Values="Automated Backup" }, `
